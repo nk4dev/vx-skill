@@ -1,0 +1,41 @@
+{
+  "name": "vx-skill",
+  "version": "0.1.0",
+  "description": "Agent Skills for VX3 Web3 SDK & CLI",
+  "main": "index.ts",
+  "module": "index.ts",
+  "type": "module",
+  "skills": {
+    "vx3": "./skills/vx3/SKILL.md",
+    "vx": "./skills/vx/SKILL.md"
+  },
+  "files": [
+    "skills",
+    "index.ts",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "vx",
+    "vx3",
+    "web3",
+    "solidity",
+    "vxc",
+    "ai",
+    "claude-code",
+    "cursor",
+    "antigravity"
+  ],
+  "author": "Nknight AMAMIYA@nk4dev <nknighta@varius.technology>",
+  "license": "MIT",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "list-skills": "bun run index.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
