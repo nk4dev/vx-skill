@@ -6,10 +6,13 @@ import { getAvailableSkills } from '../index';
 describe('vx-skill validation', () => {
   test('discovers vx3 and vx skills', () => {
     const skills = getAvailableSkills();
-    const names = skills.map((s) => s.name);
+    const names = skills.map((s) => s.name).sort();
 
-    expect(names).toContain('vx3');
-    expect(names).toContain('vx');
+    expect(names).toEqual(['vx', 'vx3']);
+    for (const skill of skills) {
+      expect(skill.description.length).toBeGreaterThan(10);
+      expect(skill.description).not.toContain('\n');
+    }
   });
 
   test('vx3 SKILL.md has valid frontmatter and essential sections', () => {
@@ -22,7 +25,8 @@ describe('vx-skill validation', () => {
     expect(content).toContain('description:');
     expect(content).toContain('vx3 compile');
     expect(content).toContain('vx3 pay');
-    expect(content).toContain('vx3 nft mint');
+    expect(content).toContain('mintNFT');
+    expect(content).not.toContain('vx3 nft mint');
     expect(content).toContain('vx3 api');
     expect(content).toContain('vx3 dash');
   });
@@ -46,5 +50,11 @@ describe('vx-skill validation', () => {
     const content = fs.readFileSync(vxPath, 'utf-8');
     expect(content).toContain('name: vx');
     expect(content).toContain('vx3');
+    expect(content).not.toContain('vx3 nft mint');
+  });
+
+  test('unrelated system skill directory is absent', () => {
+    const systemDir = path.resolve(import.meta.dir, '../skills/system');
+    expect(fs.existsSync(systemDir)).toBe(false);
   });
 });

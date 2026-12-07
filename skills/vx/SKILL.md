@@ -24,5 +24,6 @@ vx3 dash                    # Launch dev dashboard (port 4000)
 vx3 pay <to> <amount>       # Send transaction
 vx3 gas                     # Estimate gas fees
 vx3 compile <contract.sol>  # Compile with VXC compiler
-vx3 nft mint <contract>     # Mint an NFT
 ```
+
+> **Note**: NFT minting is supported via the SDK (`vx.mintNFT`), backend API, and Frontend (`<NFTMinter />` / `useNFTMinter`), not via CLI.

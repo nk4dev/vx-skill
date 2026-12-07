@@ -63,10 +63,10 @@ Once installed, your AI agent knows how to:
 - **Scaffold dApps**: `vx3 init`, `vx3 create`, `vx3 setup hardhat`, `vx3 setup react`.
 - **Compile Smart Contracts**: `vx3 compile contracts/Token.sol --optimize --runs 1000`.
 - **Send Crypto Payments**: `vx3 pay <to> <amount>` and `vx.payment.sendPayment({...})`.
-- **Mint & Deploy NFTs**: `vx3 nft mint <contract>` and `vx.mintNFT({...})`.
+- **Mint NFTs (SDK / API / Frontend)**: `vx.mintNFT({...})`, `<NFTMinter />`, and `useNFTMinter()` (CLI NFT minting is discontinued).
 - **Estimate Gas & Inspect Blocks**: `vx3 gas`, `vx.getGasFees()`, `vx.getBlockNumber()`.
 - **Run Local Dev Infrastructure**: `vx3 api` (local RPC proxy) and `vx3 dash` (real-time Web3 dashboard).
-- **Integrate Frontends**: Use `<Payment />` and `useWallet()` from `vx3/react`.
+- **Integrate Frontends**: Use `<Payment />`, `<NFTMinter />`, and `useWallet()` from `vx3/react` (or `vx3/vue`).
 
 ---
 
