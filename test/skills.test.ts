@@ -23,6 +23,8 @@ describe('vx-skill validation', () => {
     expect(content.startsWith('---')).toBe(true);
     expect(content).toContain('name: vx3');
     expect(content).toContain('description:');
+    expect(content).toContain('vx3@0.1.5');
+    expect(content).not.toContain('vx3 deploy');
     expect(content).toContain('vx3 compile');
     expect(content).toContain('vx3 pay');
     expect(content).toContain('mintNFT');

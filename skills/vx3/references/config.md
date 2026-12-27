@@ -3,7 +3,7 @@
 ## Discovery Order
 
 By default, `vx3` searches `process.cwd()` in order:
-1. `vx.config.js` (supports CommonJS `module.exports`, `default` export, or factory function)
+1. `vx.config.js` (supports CommonJS `module.exports`, `default` export, or factory function; generated as a starter by `vx3 create -t react` / `-t vue`)
 2. `vx.config.json`
 
 ---
@@ -67,6 +67,8 @@ Used by `vx3 compile` under `compiler` (or `compile`) in `vx.config.js` / `vx.co
 
 - `loadVxConfig(options?)` — Loads and validates endpoints; throws `VxConfigError` if missing/invalid (unless `options.optional` is `true`).
 - `loadCompilerConfig(options?)` — Returns `CompilerConfig | null`.
+- `validateRpcConfigArray(configs)` — Validates an endpoint config array.
+- `DEFAULT_VX_CONFIG` — Default starter endpoint configuration array.
 - `getRpcEndpoints(configs?)` / `getFirstRpcUrl(options?)` / `getIpfsEntries(configs?)`
 - `toRpcUrl(cfg)` — Builds `${protocol}://${host}:${port}`.
 - `writeVxConfig(configs?, filePath?)` — Validates and writes `vx.config.json`.

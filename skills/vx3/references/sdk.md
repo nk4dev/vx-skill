@@ -1,10 +1,11 @@
-# VX3 SDK Reference (`vx3@0.1.4`)
+# VX3 SDK Reference (`vx3@0.1.5`)
 
 ## Entry Points & Imports
 
 - `vx3` — Main Node/CJS/ESM entry point (`dist/index.js`, `dist/esm/index.mjs`, browser: `dist/esm/index.browser.mjs`).
   - Default export `vx` includes: `getRpcUrl`, `data`, `getBlockNumber`, `getBalance`, `getGasFees`, `payment`, `nft`, `mintNFT`, `instance`.
   - Named exports: `instance`, `vx` (data namespace), `payment`, `mintNFT`, plus lazy getters for React components/hooks.
+  - Browser bundle (`dist/esm/index.browser.mjs`) excludes Node `fs` helpers (`getRpcUrl` / `instance`) and exports `data`, `getBlockNumber`, `getBalance`, `getGasFees`, `payment`, `sendPayment`, `nft`, `mintNFT`, plus React components/hooks and `sendETHRequestQuery`.
 - `vx3/react` — Eager React components and hooks.
 - `vx3/vue` — Vue 3 components and composables.
 - `vx3/core/config` — Config loader/validator utilities.
@@ -12,6 +13,8 @@
 ---
 
 ## Chain Data API
+
+Uses a lightweight `fetch`-based JSON-RPC client, so it works in both Node.js and browser environments.
 
 ```ts
 import vx from 'vx3';
@@ -48,6 +51,8 @@ import vx from 'vx3';
 import {
   loadVxConfig,
   loadCompilerConfig,
+  validateRpcConfigArray,
+  DEFAULT_VX_CONFIG,
   getRpcEndpoints,
   getFirstRpcUrl,
   getIpfsEntries,

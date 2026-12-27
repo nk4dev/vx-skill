@@ -1,4 +1,4 @@
-# VX3 CLI Reference (`vx3@0.1.4`)
+# VX3 CLI Reference (`vx3@0.1.5`)
 
 > **Note**: CLI NFT minting is discontinued. Use the SDK (`mintNFT`), a backend API endpoint, or the frontend `<NFTMinter />` / `useNFTMinter` instead.
 
@@ -11,15 +11,18 @@
 
 ## Project Scaffolding & Setup
 
-### `vx3 init [name]`
+### `vx3 init [name] [--sdk-version <version>]`
 Initialize a new VX3 project in the current directory (or `[name]`).
+
+Options:
+- `--sdk-version <version>` — `vx3` version to depend on (defaults to latest published)
 
 ### `vx3 create [name] [options]`
 Scaffold a new project (runs interactively when `name` is omitted).
 
 Options:
-- `-t, --template <template>` — Framework template (`react` | `vue`)
-- `--sdk-version <version>` — `vx3` version to depend on (with `--template`)
+- `-t, --template <template>` — Framework template (`react` | `vue`); also generates a starter `vx.config.js`
+- `--sdk-version <version>` — `vx3` version to depend on (works with or without `--template`; passed to `init` when no template is specified)
 - `--debug` — Link the local `vx3` package (with `--template`)
 - `-h, --help` — Show help
 
@@ -111,8 +114,8 @@ Fetch content from IPFS by CID using `gatewayUrl` or configured IPFS entries.
 
 ## Solidity Compilation & Info
 
-### `vx3 compile <entry.sol|dir|glob...> [options]`
-Compile Solidity smart contracts using the VXC custom compiler (`@vx3/solc-compiler`). See [VXC Compiler Guide](vxc.md) for all flags and artifact formats.
+### `vx3 compile [entry.sol|dir|glob...] [options]`
+Compile Solidity smart contracts using the VXC custom compiler (`@vx3/solc-compiler`). When entry arguments are omitted, `compiler.entry` / `compiler.entries` from `vx.config.js` or `vx.config.json` is used. See [VXC Compiler Guide](vxc.md) for all flags and artifact formats.
 
 ### `vx3 info`
 Show the remote VX platform version from `api.varius.technology`.

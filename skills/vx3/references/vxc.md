@@ -1,12 +1,14 @@
 # VXC Solidity Compiler Guide (`vx3 compile`)
 
-`vx3 compile` invokes **VXC** (`@vx3/solc-compiler`), the custom Solidity compiler bundled with `vx3`.
+`vx3 compile` invokes **VXC** (`@vx3/solc-compiler`, external dependency package), the custom Solidity compiler integrated into `vx3`.
 
 ## Usage
 
 ```bash
-vx3 compile <entry.sol|dir|glob...> [options]
+vx3 compile [entry.sol|dir|glob...] [options]
 ```
+
+When entry arguments are omitted, `vx3 compile` falls back to `compiler.entry` / `compiler.entries` from `vx.config.js` or `vx.config.json`. CLI options override corresponding values from config (`remappings` and `includePaths` are merged with config values).
 
 ## CLI Options
 

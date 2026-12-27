@@ -18,9 +18,9 @@ This skill equips AI agents (Claude Code, Cursor, Antigravity, GitHub Copilot, C
 ### In-Depth Modular References
 - [CLI Reference](skills/vx3/references/cli.md) — Comprehensive guide to all `vx3` commands and flags.
 - [SDK Reference](skills/vx3/references/sdk.md) — TypeScript APIs, parameter specifications, and error handling.
-- [React Reference](skills/vx3/references/react.md) — `<Payment />` component and Web3 hooks (`useWallet`, `usePayment`).
+- [React Reference](skills/vx3/references/react.md) — React/Vue components (`<Payment />`, `<SendPayment />`, `<NFTMinter />`), Direct RPC mode, and Web3 hooks (`useWallet`, `usePayment`, `useNFTMinter`).
 - [VXC Compiler Guide](skills/vx3/references/vxc.md) — Custom Solidity compilation engine and artifact formats.
-- [Config Reference](skills/vx3/references/config.md) — Schema and multi-network routing for `vx.config.json`.
+- [Config Reference](skills/vx3/references/config.md) — Schema and multi-network routing for `vx.config.js` / `vx.config.json`.
 
 ---
 

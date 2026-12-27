@@ -1,4 +1,11 @@
-# VX3 React & Vue Reference (`vx3@0.1.4`)
+# VX3 React & Vue Reference (`vx3@0.1.5`)
+
+## Communication Modes (`rpc` / `wallet` / `api`)
+
+Payment and NFT minting components/hooks support three modes:
+- **`rpc`**: Direct JSON-RPC mode (`eth_accounts` + `eth_sendTransaction`). Sends directly to a local EVM node (e.g., Hardhat / Anvil, default `http://localhost:8545`) without requiring `vx3 api`.
+- **`wallet`**: Browser wallet mode via `window.ethereum` (EIP-1193).
+- **`api`**: Backend API proxy mode (default endpoints: `/api/pay`, `/api/nft/mint`).
 
 ## React (`vx3/react`)
 
@@ -25,7 +32,7 @@ import { Payment } from 'vx3/react';
 ```
 
 #### `<SendPayment />`
-Interactive payment sender component.
+Interactive payment sender component supporting `mode` (`'rpc' | 'wallet' | 'api'`), `rpcUrl`, and `apiEndpoint`.
 
 #### `<ConnectWallet />`
 Wallet connection button with account/chain display and copy-address support.
@@ -59,6 +66,8 @@ Polls gas fees (default `8000` ms).
 - Returns: `{ data: GasFeeData | null, loading, error, refresh }`.
 
 #### `useNFTMinter()`
+Accepts `NFTMintOptions` (`contractAddress`, `priceEth?`, `quantity?`, `mode?`, `apiEndpoint?`, `to?`, `tokenId?`, `tokenURI?`, `rpcUrl?`, `data?`) and returns `NFTMintState` (`{ status, loading, txHash, error }`) plus `mint` and `reset`.
+
 ```tsx
 import { useNFTMinter } from 'vx3/react';
 
@@ -68,6 +77,7 @@ await mint({
   priceEth: '0.05',
   quantity: 1,
   mode: 'wallet',
+  // or mode: 'rpc', rpcUrl: 'http://localhost:8545'
 });
 ```
 
@@ -76,5 +86,5 @@ await mint({
 ## Vue 3 (`vx3/vue`)
 
 Requires `vue >= 3.3.0`:
-- **Components**: `ConnectWallet`, `GasTracker`, `NFTMinter`, `SendPayment`
+- **Components**: `ConnectWallet`, `GasTracker`, `NFTMinter`, `SendPayment` (supports `mode`: `'rpc' | 'wallet' | 'api'`, `rpcUrl`, `apiEndpoint`)
 - **Composables**: `useWallet`, `useGasTracker`

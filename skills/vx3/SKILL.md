@@ -1,9 +1,9 @@
 ---
 name: vx3
-description: Official Web3 developer toolkit & SDK skill for VX3 (vx3@0.1.4). Use when scaffolding dApps, compiling Solidity contracts with VXC, sending crypto payments, minting NFTs via SDK/API/Frontend, running local RPC proxy/dashboard servers, or integrating React/Vue Web3 components.
+description: Official Web3 developer toolkit & SDK skill for VX3 (vx3@0.1.5). Use when scaffolding dApps, compiling Solidity contracts with VXC, sending crypto payments, minting NFTs via SDK/API/Frontend, running local RPC proxy/dashboard servers, or integrating React/Vue Web3 components.
 ---
 
-# VX3 Web3 Development Skill (`vx3@0.1.4`)
+# VX3 Web3 Development Skill (`vx3@0.1.5`)
 
 **VX3** (`vx3`) is a modular Web3 developer toolkit, CLI, VXC Solidity compiler, and React/Vue frontend SDK without SaaS dependencies or API keys.
 
@@ -23,9 +23,9 @@ bun add vx3
 
 ```bash
 # 1. Scaffold or initialize a project
-vx3 init [name]                              # Initialize a new project in cwd
-vx3 create [name] -t react                   # Scaffold Vite + React + TS dApp
-vx3 create [name] -t vue                     # Scaffold Vite + Vue + TS dApp
+vx3 init [name] [--sdk-version <version>]    # Initialize a new project in cwd
+vx3 create [name] -t react                   # Scaffold Vite + React + TS dApp (includes vx.config.js)
+vx3 create [name] -t vue                     # Scaffold Vite + Vue + TS dApp (includes vx.config.js)
 vx3 generate template/react [dir]            # Generate framework template
 vx3 setup <hardhat|react>                    # Add Hardhat or React frontend
 
@@ -36,7 +36,7 @@ vx3 api                                      # Start local helper API server (12
 vx3 dash --open                              # Open real-time dashboard (127.0.0.1:4000)
 
 # 3. Compile contracts, inspect gas, send payments, fetch IPFS
-vx3 compile contracts/Token.sol --optimize --runs 200 --types
+vx3 compile contracts/Token.sol --optimize --runs 200 --types  # Omit entry if compiler.entry is in vx.config.js
 vx3 gas                                      # Estimate current gas fees
 vx3 pay <to> <amount>                        # Send ETH (uses PRIVATE_KEY env var)
 vx3 ipfs fetch <cid> [gatewayUrl]            # Fetch content via IPFS
@@ -80,7 +80,7 @@ const mintRes = await mintNFT({
 
 ## Frontend Quickstart (React & Vue)
 
-Import React components and hooks from `vx3/react` (or Vue 3 equivalents from `vx3/vue`):
+Import React components and hooks from `vx3/react` (or Vue 3 equivalents from `vx3/vue`). Payment and NFT components support `mode="rpc"` (direct JSON-RPC to a local node without `vx3 api`), `mode="wallet"` (`window.ethereum`), and `mode="api"`.
 
 ```tsx
 import {
